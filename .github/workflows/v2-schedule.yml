@@ -1,8 +1,7 @@
-name: Probe 分支每日資料更新
+name: v2 四頁網站每日資料更新
 
-# GitHub 的排程只會執行「預設分支」上的流程檔。
-# 這個檔案放在預設分支（StockDashboard），但實際 checkout 並提交到 Probe 分支，
-# 用來驅動 Probe 上新投資儀表板網站的每日資料更新。網站內容不受影響。
+# v2/ 資料夾是新的四頁投資儀表板（每日股市／S&P 500／台股大盤／個股）。
+# 本流程在 v2/ 內抓取資料並提交回本分支，不影響根目錄的原版網站。
 
 on:
   schedule:
@@ -14,20 +13,21 @@ permissions:
   contents: write
 
 concurrency:
-  group: probe-data-commit
+  group: data-commit
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: v2
     env:
       EVENING: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '40 10 * * 1-5' }}
       MORNING: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '10 22 * * 0-4' }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: Probe
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,12 +53,13 @@ jobs:
         continue-on-error: true
         run: python scripts/spx_eps_crawl.py
 
-      - name: 提交到 Probe
+      - name: 提交
+        working-directory: .
         run: |
-          git add data market stock/data
+          git add v2/data v2/market v2/stock
           if git diff --cached --quiet; then echo "資料沒有變動"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898332+github-actions[bot]@users.noreply.github.com"
-          git commit -m "每日資料更新 $(TZ=Asia/Taipei date +%F)"
-          git pull --rebase origin Probe
-          git push origin HEAD:Probe
+          git commit -m "v2 每日資料更新 $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
