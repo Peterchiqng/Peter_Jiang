@@ -99,6 +99,9 @@ body{padding:0 12px 12px}
     <a href="#stock" data-tab="stock" role="tab">個股分析</a>
     <a href="#market" data-tab="market" role="tab">大盤估值</a>
     <a href="#portfolio" data-tab="portfolio" role="tab">持股</a>
+    <a href="daily.html">每日股市</a>
+    <a href="taiex.html">台股本益比</a>
+    <a href="spx.html">S&amp;P 500 估值</a>
   </div>
 </div></nav>
 
@@ -345,7 +348,7 @@ body{padding:0 12px 12px}
 <script>
 /* 分頁切換：#stock / #market（#market/SPX 可直接開某個指數） */
 (function () {
-  var tabs = document.querySelectorAll('#nav .tabs a'), secs = document.querySelectorAll('section.tab');
+  var tabs = document.querySelectorAll('#nav .tabs a[data-tab]'), secs = document.querySelectorAll('section.tab');
   function current() { return /^#market/.test(location.hash) ? 'market' : /^#portfolio/.test(location.hash) ? 'portfolio' : 'stock'; }
   window.__showTab = function (id) {
     secs.forEach(function (s) { s.hidden = s.dataset.tab !== id; });
