@@ -524,7 +524,8 @@ def main():
     old_sp = prev.get("idx", {}).get("SPX", {})
     if not t and old_sp.get("tr"):
         # multpl 連線失敗（例如 GitHub 主機被拒）：沿用上一版的歷史近四季 EPS，
-        # 但前瞻（WSJ）與最新價格照常更新，避免整頁停在舊日期
+        # 但前瞻（WSJ）與最新價格照常更新，避免整頁停在舊日期。
+        # 近四季 EPS 維持與歷史同一口徑（multpl 的 as-reported），不混用 WSJ 的營業盈餘口徑
         t = old_sp["tr"]
         sp["trStale"] = True
         log("S&P 500 近四季歷史沿用上一版（multpl 失敗），前瞻與最新價仍更新")
@@ -533,13 +534,6 @@ def main():
         fw, last = us_forward(obs, "SPX", "^GSPC")
         sp["fw"] = fw
         eps_now = t["eps"][-1]
-        if sp.get("trStale") and obs:
-            # 以 WSJ 最新「近四季本益比」回推最新近四季 EPS
-            for d in sorted(obs, reverse=True):
-                v = obs[d].get("SPX")
-                pr = price_on(yahoo("^GSPC", "1d", "15y"), d) if v and v[0] else None
-                if pr and v[0]:
-                    eps_now = r2(pr[1] / v[0]); break
         sp["now"] = {"d": last[0], "px": r2(last[1]), "eps": eps_now, "pe": r2(last[1] / eps_now)}
     res["idx"]["SPX"] = sp
 
