@@ -158,9 +158,9 @@ def merge(db, rec):
         tp = [x for x in s["tp"] if x["date"] != rec["date"]]
         tp.append({"date": rec["date"], "med": rec["med"], "hi": rec["hi"], "lo": rec["lo"]})
         s["tp"] = sorted(tp, key=lambda x: x["date"])
-        if rec.get("rating") and (not s.get("rating") or s["rating"]["date"] <= rec["date"]):
+        if rec.get("rating") and (not s.get("rating") or (s["rating"].get("date") or "") <= rec["date"]):
             s["rating"] = dict(rec["rating"], date=rec["date"])
-        if rec.get("close") is not None and (not s.get("priceRef") or s["priceRef"]["date"] <= rec["date"]):
+        if rec.get("close") is not None and (not s.get("priceRef") or (s["priceRef"].get("date") or "") <= rec["date"]):
             s["priceRef"] = {"close": rec["close"], "date": rec["date"]}
 
 
