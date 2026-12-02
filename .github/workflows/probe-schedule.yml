@@ -1,0 +1,64 @@
+name: Probe 分支每日資料更新
+
+# GitHub 的排程只會執行「預設分支」上的流程檔。
+# 這個檔案放在預設分支（StockDashboard），但實際 checkout 並提交到 Probe 分支，
+# 用來驅動 Probe 上新投資儀表板網站的每日資料更新。網站內容不受影響。
+
+on:
+  schedule:
+    - cron: "40 10 * * 1-5"   # 台灣時間週一至週五 18:40：個股(FinMind)、FactSet
+    - cron: "10 22 * * 0-4"   # 台灣時間週一至週五 06:10：大盤估值、S&P 500 官方 EPS
+  workflow_dispatch:           # 也可在 Actions 頁手動執行（全部都跑）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe-data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      EVENING: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '40 10 * * 1-5' }}
+      MORNING: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '10 22 * * 0-4' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Probe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install xlrd==2.0.1 openpyxl
+
+      - name: 個股資料（FinMind）
+        if: env.EVENING == 'true'
+        continue-on-error: true
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: python fetch_data.py
+      - name: FactSet 預估資料
+        if: env.EVENING == 'true'
+        continue-on-error: true
+        run: python scripts/factset_crawl.py --days 10
+
+      - name: 大盤估值資料
+        if: env.MORNING == 'true'
+        continue-on-error: true
+        run: python scripts/market_crawl.py
+      - name: S&P 500 官方 EPS
+        if: env.MORNING == 'true'
+        continue-on-error: true
+        run: python scripts/spx_eps_crawl.py
+
+      - name: 提交到 Probe
+        run: |
+          git add data market stock/data
+          if git diff --cached --quiet; then echo "資料沒有變動"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898332+github-actions[bot]@users.noreply.github.com"
+          git commit -m "每日資料更新 $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase origin Probe
+          git push origin HEAD:Probe
