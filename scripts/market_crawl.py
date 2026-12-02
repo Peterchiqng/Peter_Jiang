@@ -521,11 +521,26 @@ def main():
     obs = safe("WSJ", wsj_forward) or {}
     sp = {"name": "S&P 500 指數", "short": "S&P 500", "ccy": "點"}
     t = safe("S&P 500", spx_trailing)
+    old_sp = prev.get("idx", {}).get("SPX", {})
+    if not t and old_sp.get("tr"):
+        # multpl 連線失敗（例如 GitHub 主機被拒）：沿用上一版的歷史近四季 EPS，
+        # 但前瞻（WSJ）與最新價格照常更新，避免整頁停在舊日期
+        t = old_sp["tr"]
+        sp["trStale"] = True
+        log("S&P 500 近四季歷史沿用上一版（multpl 失敗），前瞻與最新價仍更新")
     if t:
         sp["tr"] = t
         fw, last = us_forward(obs, "SPX", "^GSPC")
         sp["fw"] = fw
-        sp["now"] = {"d": last[0], "px": r2(last[1]), "eps": t["eps"][-1], "pe": r2(last[1] / t["eps"][-1])}
+        eps_now = t["eps"][-1]
+        if sp.get("trStale") and obs:
+            # 以 WSJ 最新「近四季本益比」回推最新近四季 EPS
+            for d in sorted(obs, reverse=True):
+                v = obs[d].get("SPX")
+                pr = price_on(yahoo("^GSPC", "1d", "15y"), d) if v and v[0] else None
+                if pr and v[0]:
+                    eps_now = r2(pr[1] / v[0]); break
+        sp["now"] = {"d": last[0], "px": r2(last[1]), "eps": eps_now, "pe": r2(last[1] / eps_now)}
     res["idx"]["SPX"] = sp
 
     nd = {"name": "Nasdaq-100 指數", "short": "Nasdaq-100", "ccy": "點"}
