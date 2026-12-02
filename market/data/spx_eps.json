@@ -1,0 +1,10 @@
+{
+ "q": [],
+ "ttm": [],
+ "annual": {},
+ "last_error": {
+  "at": "2026-12-02 15:03",
+  "msg": "下載失敗：HTTPError: HTTP Error 403: Forbidden"
+ },
+ "debug": {}
+}
