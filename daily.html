@@ -169,32 +169,6 @@ html,body{background:#F3F8FC}
 nav.jump{top:58px !important}
 @media (max-width:600px){.site-nav .brand span.t{display:none}.site-nav nav{flex:1}.site-nav nav a{padding:7px 10px;flex:1;text-align:center}}
 </style>
-<style>
-/* 白色風格：全站統一白底、白色標題區、固定淺色（不跟隨系統深色模式） */
-:root,:root:root,:root:root:root,:root:root:root:root{color-scheme:light;--bg:#FFFFFF}
-html,body{background:#FFFFFF!important}
-body #sd-root,body #mk,#pf,body #nav{--bg:#FFFFFF}
-
-/* 標題橫幅：漸層 → 白底卡片 */
-body #sd-root .sd-head,body #mk .hd,.head,header.top,#pf .hero{
-  background:#FFFFFF!important;color:#16324A!important;border:1px solid #E1ECF4;
-  box-shadow:0 1px 2px rgba(22,50,74,.05),0 8px 24px rgba(22,50,74,.07)!important}
-body #sd-root .sd-head::after,body #mk .hd::after,#pf .hero::before,#pf .hero::after{display:none!important}
-body #sd-root h1,body #mk h1,.head h1,.head h1 .gtext,header.top h1{color:#16324A!important;-webkit-text-fill-color:#16324A!important;background:none}
-body #sd-root h1 small{color:#6A8399!important}
-body #sd-root .sd-sub,body #mk .sub,.head .sub,header.top .meta{color:#6A8399!important}
-body #sd-root .sd-badge,body #mk .badge,.head .stamp{background:#F3F8FC!important;border:1px solid #E1ECF4!important;color:#36536B!important}
-header.top h1::before{background:linear-gradient(180deg,#3B95C4,#FF9F55)!important}
-
-/* 持股頁橫幅 */
-#pf .hero .l,#pf .hero .it .s,#pf .hero .fx{color:#6A8399;opacity:1}
-#pf .hero .chg{background:#F3F8FC;border:1px solid #E1ECF4;color:#16324A}
-#pf .hero .it{background:#F7FBFE;border:1px solid #E1ECF4;-webkit-backdrop-filter:none;backdrop-filter:none}
-#pf .hero .pos{color:#E5484D} #pf .hero .neg{color:#12A06A}
-#pf .dh{background:#FFFFFF!important;color:#16324A!important;border-bottom:1px solid #E1ECF4}
-#pf .dh button{background:#F3F8FC!important;color:#16324A!important}
-nav.jump{background:rgba(255,255,255,.94)!important}
-</style>
 <header class="site-nav">
   <a class="brand" href="index.html#stock"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9F55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></span><span class="t">投資儀表板</span></a>
   <nav>
