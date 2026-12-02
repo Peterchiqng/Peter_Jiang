@@ -13,7 +13,7 @@
   --disp:'Fredoka','Nunito',system-ui,sans-serif;
   --body:'Nunito',system-ui,-apple-system,'Segoe UI','Noto Sans TC','Microsoft JhengHei',sans-serif;
   background:var(--bg);color:var(--tx);font-family:var(--body);max-width:1200px;margin:0 auto;padding:24px 20px 32px;border-radius:20px;box-sizing:border-box;-webkit-font-smoothing:antialiased}
-@media (prefers-color-scheme: dark){#pf{
+@media not all{#pf{
   --bg:#0C1823;--pn:#122331;--cd:#16293A;--ln:#1F3547;--ln2:#2C4760;
   --tx:#E8F1F8;--tx2:#C2D4E2;--mu:#88A2B7;--mu2:#5F7A90;
   --ac:#4FA9DA;--acl:#5FB4E2;--acw:rgba(79,169,218,.16);

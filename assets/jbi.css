@@ -6,10 +6,10 @@
   --j-g-blue:linear-gradient(90deg,#5FB4E2 0%,#3B95C4 55%,#2A82B8 100%);
   --j-disp:'Fredoka','Nunito',system-ui,sans-serif;
   --j-body:'Nunito',system-ui,-apple-system,'Segoe UI','Noto Sans TC','Microsoft JhengHei',sans-serif}
-@media (prefers-color-scheme: dark){:root{--j-g-brand:linear-gradient(125deg,#123B55 0%,#174C6C 30%,#1E5F86 58%,#2A7AA8 80%,#C9773D 100%)}}
+@media not all{:root{--j-g-brand:linear-gradient(125deg,#123B55 0%,#174C6C 30%,#1E5F86 58%,#2A7AA8 80%,#C9773D 100%)}}
 
 html,body{background:#F3F8FC}
-@media (prefers-color-scheme: dark){html,body{background:#0C1823}}
+@media not all{html,body{background:#0C1823}}
 
 /* ---------- 共用配色變數 ---------- */
 body #sd-root,body #mk{
@@ -19,7 +19,7 @@ body #sd-root,body #mk{
   --mono:'Nunito',system-ui,sans-serif;
   --sh:0 1px 2px rgba(22,50,74,.05),0 8px 24px rgba(22,50,74,.07);
   font-family:var(--j-body);font-variant-numeric:tabular-nums;background:var(--bg);border-radius:20px;-webkit-font-smoothing:antialiased}
-@media (prefers-color-scheme: dark){body #sd-root,body #mk{
+@media not all{body #sd-root,body #mk{
   --bg:#0C1823;--pn:#122331;--cd:#16293A;--ln:#1F3547;--ln2:#2C4760;--tx:#E8F1F8;--tx2:#C2D4E2;--mu:#88A2B7;--mu2:#5F7A90;
   --ac:#4FA9DA;--acw:rgba(79,169,218,.16);--up:#F26A6E;--dn:#3CC48A;--warn:#FFA866;--grid:#1A2E3F;
   --b0:#4FA9DA;--b1:#8FCDEE;--b2:#5F7A90;--b3:#FFC08F;--b4:#FFA866;--px:#E8F1F8;
@@ -28,7 +28,7 @@ body #sd-root,body #mk{
 /* ---------- 導覽列 ---------- */
 body #nav{--bg:#FFFFFF;--pn:#F7FBFE;--ln:#E1ECF4;--tx:#16324A;--mu:#6A8399;--ac:#2A82B8;font-family:var(--j-body);
   background:color-mix(in srgb,#FFFFFF 86%,transparent)}
-@media (prefers-color-scheme: dark){body #nav{--bg:#122331;--pn:#16293A;--ln:#1F3547;--tx:#E8F1F8;--mu:#88A2B7;--ac:#4FA9DA;background:color-mix(in srgb,#122331 86%,transparent)}}
+@media not all{body #nav{--bg:#122331;--pn:#16293A;--ln:#1F3547;--tx:#E8F1F8;--mu:#88A2B7;--ac:#4FA9DA;background:color-mix(in srgb,#122331 86%,transparent)}}
 body #nav .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--j-disp);font-weight:600;font-size:18px;color:#3B95C4;letter-spacing:-.2px}
 body #nav .brand i{width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ln),0 2px 6px rgba(22,50,74,.10);display:inline-flex;align-items:center;justify-content:center;flex:none}
 body #nav .brand i svg{width:20px;height:20px}

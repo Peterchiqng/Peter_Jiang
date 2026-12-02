@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light dark">
 <title>投資儀表板</title>
 <style>
-html,body{margin:0;background:#0E1116}
-@media (prefers-color-scheme: light){html,body{background:#F6F6F3}}
+html,body{margin:0;background:#FFFFFF}
+@media all{html,body{background:#F6F6F3}}
 body{padding:0 12px 12px}
 #nav{--bg:#0E1116;--pn:#161A21;--ln:#262B34;--tx:#E6E8EB;--mu:#8B93A1;--ac:#5B8DEF;--acw:rgba(91,141,239,.14);
   position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--ln);margin:0 -12px 12px;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
-@media (prefers-color-scheme: light){#nav{--bg:#F6F6F3;--pn:#FFFFFF;--ln:#E4E4DF;--tx:#1D2125;--mu:#6B7280;--ac:#2F6FEB;--acw:rgba(47,111,235,.10)}}
+@media all{#nav{--bg:#F6F6F3;--pn:#FFFFFF;--ln:#E4E4DF;--tx:#1D2125;--mu:#6B7280;--ac:#2F6FEB;--acw:rgba(47,111,235,.10)}}
 #nav .in{box-sizing:border-box;max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
 #nav .brand{font-size:14px;font-weight:600;color:var(--tx);white-space:nowrap;letter-spacing:.3px}
 #nav .tabs{display:flex;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:3px}
@@ -33,7 +33,7 @@ body{padding:0 12px 12px}
 #mk{--bg:#0E1116;--pn:#161A21;--cd:#1B2029;--ln:#262B34;--ln2:#3A404B;--tx:#E6E8EB;--tx2:#C4C9D1;--mu:#8B93A1;--mu2:#646B77;--ac:#5B8DEF;--acw:rgba(91,141,239,.14);--up:#F0524D;--dn:#22B573;--warn:#E0A23B;--grid:#20252D;--b0:#22B573;--b1:#7FC8A0;--b2:#8B93A1;--b3:#E0A23B;--b4:#F0524D;--px:#E6E8EB;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   background:var(--bg);color:var(--tx);padding:24px 20px;border-radius:16px;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;max-width:1200px;margin:0 auto;box-sizing:border-box}
-@media (prefers-color-scheme: light){
+@media all{
   #mk{--bg:#F6F6F3;--pn:#FFFFFF;--cd:#FAFAF8;--ln:#E4E4DF;--ln2:#CFCFC8;--tx:#1D2125;--tx2:#3D434A;--mu:#6B7280;--mu2:#9AA0A8;--ac:#2F6FEB;--acw:rgba(47,111,235,.10);--up:#D9342B;--dn:#12925A;--warn:#B7791F;--grid:#EEEEEA;--b0:#12925A;--b1:#5BAF84;--b2:#9AA0A8;--b3:#C98A2B;--b4:#D9342B;--px:#1D2125}
 }
 #mk *{box-sizing:border-box}
@@ -90,6 +90,7 @@ body{padding:0 12px 12px}
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio/pf.css">
 <link rel="stylesheet" href="assets/jbi.css">
+<link rel="stylesheet" href="assets/white.css">
 <meta name="theme-color" content="#3B95C4">
 </head>
 <body>
@@ -222,7 +223,7 @@ body{padding:0 12px 12px}
 #sd-root{--bg:#0E1116;--pn:#161A21;--cd:#1B2029;--ln:#262B34;--ln2:#3A404B;--tx:#E6E8EB;--tx2:#C4C9D1;--mu:#8B93A1;--mu2:#646B77;--ac:#5B8DEF;--acw:rgba(91,141,239,.14);--up:#F0524D;--dn:#22B573;--warn:#E0A23B;--grid:#20252D;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   background:var(--bg);color:var(--tx);padding:24px 20px;border-radius:16px;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;max-width:1200px;margin:0 auto;box-sizing:border-box}
-@media (prefers-color-scheme: light){
+@media all{
 #sd-root{--bg:#F6F6F3;--pn:#FFFFFF;--cd:#FAFAF8;--ln:#E4E4DF;--ln2:#CFCFC8;--tx:#1D2125;--tx2:#3D434A;--mu:#6B7280;--mu2:#9AA0A8;--ac:#2F6FEB;--acw:rgba(47,111,235,.10);--up:#D9342B;--dn:#12925A;--warn:#B7791F;--grid:#EEEEEA}
 }
 #sd-root *{box-sizing:border-box}
