@@ -3,7 +3,7 @@
  "ttm": [],
  "annual": {},
  "last_error": {
-  "at": "2026-12-24 10:34",
+  "at": "2026-12-25 10:31",
   "msg": "下載失敗：HTTPError: HTTP Error 403: Forbidden"
  },
  "debug": {}
